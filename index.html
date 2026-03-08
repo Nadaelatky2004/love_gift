@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذكرياتنا مع بعض ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background:linear-gradient(to bottom,#fff0f5,#ffe4ec);
+overflow-x:hidden;
+text-align:center;
+}
+
+/* الصفحات */
+
+#intro,#album,#finalMessage{
+display:none;
+}
+
+#intro.active,#album.active,#finalMessage.active{
+display:block;
+}
+
+/* الصفحة الأولى */
+
+#intro{
+padding:50px 20px;
+}
+
+#intro h1{
+color:#d63384;
+font-size:36px;
+}
+
+#intro p{
+color:#6a1b4d;
+}
+
+/* العداد */
+
+#countdownTable{
+width:100%;
+max-width:600px;
+margin:20px auto;
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:10px;
+background:linear-gradient(145deg,#ffd6e7,#ffc2dc);
+border:3px solid #d63384;
+border-radius:20px;
+padding:15px;
+box-shadow:0 8px 20px rgba(214,51,132,0.3);
+}
+
+#countdownTable div{
+background:#fff0f6;
+border-radius:12px;
+padding:15px 0;
+font-weight:bold;
+color:#d63384;
+box-shadow:0 4px 8px rgba(214,51,132,0.15);
+}
+
+/* الزر */
+
+#intro button{
+padding:14px 35px;
+font-size:18px;
+border:none;
+border-radius:12px;
+background:#d63384;
+color:white;
+cursor:pointer;
+margin-top:20px;
+transition:0.3s;
+}
+
+#intro button:hover{
+background:#b0256d;
+}
+
+/* الألبوم */
+
+.book{
+position:relative;
+width:90%;
+max-width:400px;
+height:70vh;
+margin:30px auto;
+perspective:1500px;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+background:#ffffff;
+border-radius:15px;
+box-shadow:0 12px 30px rgba(0,0,0,0.2);
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:10px;
+box-sizing:border-box;
+transform:rotateY(90deg);
+transform-origin:left;
+transition:transform 0.8s ease,opacity 0.8s ease;
+opacity:0;
+cursor:pointer;
+}
+
+.page.active{
+transform:rotateY(0deg);
+opacity:1;
+}
+
+.page.turn{
+transform:rotateY(-180deg);
+opacity:0;
+}
+
+.page img{
+width:100%;
+max-height:calc(100% - 80px);
+border-radius:12px;
+object-fit:contain;
+}
+
+.page p{
+margin-top:10px;
+font-size:14px;
+color:#b0256d;
+}
+
+/* الرسالة */
+
+#finalMessage{
+padding:40px;
+}
+
+#finalContainer{
+margin:50px auto;
+max-width:90%;
+background:linear-gradient(145deg,#ffd6e7,#ffc2dc);
+border:2px solid #d63384;
+border-radius:20px;
+padding:30px;
+box-shadow:0 0 25px rgba(214,51,132,0.3);
+}
+
+#finalText{
+font-size:18px;
+color:#6a1b4d;
+line-height:1.7;
+font-weight:bold;
+min-height:200px;
+}
+
+/* القلوب */
+
+.heart{
+position:fixed;
+bottom:-10px;
+color:#ff4d8d;
+animation:float 6s linear infinite;
+z-index:999;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- الصفحة الأولى -->
+
+<div id="intro" class="active">
+
+<h1>ذكرياتنا الجميلة ❤️</h1>
+<p>كل لحظة مميزة قضيناها سوا</p>
+
+<div id="countdownTable">
+<div id="years">0 سنة</div>
+<div id="months">0 شهر</div>
+<div id="days">0 يوم</div>
+<div id="hours">0 ساعة</div>
+<div id="minutes">0 دقيقة</div>
+<div id="seconds">0 ثانية</div>
+</div>
+
+<button id="startAlbum">عرض الألبوم</button>
+
+</div>
+
+<!-- الألبوم -->
+
+<div id="album">
+
+<h1>أجمل لحظاتنا ❤️</h1>
+
+<div class="book">
+
+<div class="page">
+<img src="images/1.jpg">
+<p>إيدك في إيدي… وده المكان الوحيد اللي بحس فيه بالأمان ❤️</p>
+</div>
+
+<div class="page">
+<img src="images/2.jpg">
+<p>لما ببص في عيونك… بحس إن الدنيا كلها وقفت ✨</p>
+</div>
+
+<div class="page">
+<img src="images/3.jpg">
+<p>نظرة منك بتكفيني عن ألف كلام ❤️</p>
+</div>
+
+<div class="page">
+<img src="images/4.jpg">
+<p>حلم جميل يجمعنا سوا… عيلة صغيرة من حبنا 👶❤️</p>
+</div>
+
+<div class="page">
+<img src="images/5.jpg">
+<p>حضنك هو المكان اللي الدنيا كلها بتهدى جواه 🤍</p>
+</div>
+
+<div class="page">
+<img src="images/6.jpg">
+<p>حتى وردة منك بتقدر تغيّر يومي كله 🌹</p>
+</div>
+
+<div class="page">
+<img src="images/7.jpg">
+<p>إيدك في إيدي ووردة منك… كفاية تخلي اليوم أجمل 🌹❤️</p>
+</div>
+
+<div class="page">
+<img src="images/8.jpg">
+<p>أجمل اللحظات هي اللي بنقعد فيها سوا حتى لو بنشرب شاي ☕❤️</p>
+</div>
+
+<div class="page">
+<img src="images/9.jpg">
+<p>المرة دي أنا اللي ماسكة إيدك… علشان أقولك إني مش هسيبها ❤️</p>
+</div>
+
+</div>
+</div>
+
+<!-- الرسالة -->
+
+<div id="finalMessage">
+
+<h1>رسالة من القلب ❤️</h1>
+
+<div id="finalContainer">
+<p id="finalText"></p>
+</div>
+
+</div>
+
+<audio id="song" loop>
+<source src="sounds/Maha Ftouni - Agmal Farha (Official Lyric Video) _ مهى فتوني - أجمل فرحة(MP3_160K).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const intro=document.getElementById("intro");
+const album=document.getElementById("album");
+const finalMessage=document.getElementById("finalMessage");
+const pages=document.querySelectorAll(".page");
+const startBtn=document.getElementById("startAlbum");
+const finalText=document.getElementById("finalText");
+const song=document.getElementById("song");
+
+const yearsEl=document.getElementById("years");
+const monthsEl=document.getElementById("months");
+const daysEl=document.getElementById("days");
+const hoursEl=document.getElementById("hours");
+const minutesEl=document.getElementById("minutes");
+const secondsEl=document.getElementById("seconds");
+
+/* العداد */
+
+const firstDate=new Date("2025-01-01");
+
+function updateCountdown(){
+
+const now=new Date();
+
+let totalSeconds=Math.floor((now-firstDate)/1000);
+
+const years=Math.floor(totalSeconds/(365*24*3600));
+totalSeconds-=years*365*24*3600;
+
+const months=Math.floor(totalSeconds/(30*24*3600));
+totalSeconds-=months*30*24*3600;
+
+const days=Math.floor(totalSeconds/(24*3600));
+totalSeconds-=days*24*3600;
+
+const hours=Math.floor(totalSeconds/3600);
+totalSeconds-=hours*3600;
+
+const minutes=Math.floor(totalSeconds/60);
+const seconds=totalSeconds-minutes*60;
+
+yearsEl.textContent=years+" سنة";
+monthsEl.textContent=months+" شهر";
+daysEl.textContent=days+" يوم";
+hoursEl.textContent=hours+" ساعة";
+minutesEl.textContent=minutes+" دقيقة";
+secondsEl.textContent=seconds+" ثانية";
+
+}
+
+setInterval(updateCountdown,1000);
+
+/* فتح الألبوم */
+
+startBtn.onclick=()=>{
+
+intro.classList.remove("active");
+album.classList.add("active");
+
+pages[0].classList.add("active");
+
+song.volume=0.5;
+song.play().catch(()=>{});
+
+};
+
+/* تقليب الصفحات */
+
+let current=0;
+
+pages.forEach((page,index)=>{
+
+page.onclick=()=>{
+
+if(index===current){
+
+page.classList.add("turn");
+
+setTimeout(()=>{
+
+page.classList.remove("active");
+
+current++;
+
+if(current<pages.length){
+
+pages[current].classList.add("active");
+
+}else{
+
+album.classList.remove("active");
+finalMessage.classList.add("active");
+
+startTyping();
+
+}
+
+},600);
+
+}
+
+};
+
+});
+
+/* الرسالة بتتكتب */
+
+const message=`حبيبي…
+
+كل لحظة بقضيها معاك بتخليني أحس إني محظوظة بيك.
+
+وجودك في حياتي خلّى أيامي أبسط وأجمل.
+
+معاك بحس بالأمان والراحة.
+
+وأتمنى إن كل اللي جاي نعيشه سوا…
+
+لأنك مش بس حبيبي…
+
+أنت المكان اللي قلبي بيرتاح فيه ❤️
+
+والحكاية لسه مكملة…`;
+
+let i=0;
+
+function startTyping(){
+
+function type(){
+
+if(i<message.length){
+
+finalText.innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(type,40);
+
+}
+
+}
+
+type();
+
+}
+
+/* القلوب */
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*25+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
